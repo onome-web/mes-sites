@@ -19,8 +19,8 @@
       data-generated-space-root=""
     ></div>
   <script>
-/* Export statique GitHub Pages : les 3 sites sont embarqués, aucune action serveur requise. Le reste du fichier est la copie exacte du bundle présenté. */
-(()=>{const sites=[{"id": "wz-mw4", "title": "Meta Warzone & MW4", "tagline": "Les metas en direct et les plans d'armes", "url": "https://onome-web.github.io/wz-mw4/", "color": "#FF6B4A", "icon": "crosshair", "chips": ["Warzone", "MW4", "Plans d'armes"]}, {"id": "mon-univers", "title": "Mon Univers", "tagline": "Tes activités : instrument, dessin, cuisine, sport, code…", "url": "https://onome-web.github.io/mon-univers/", "color": "#9B5DE5", "icon": "orbit", "chips": ["Dessin", "Cuisine", "Code", "Magie", "Astro"]}, {"id": "boite-a-outils", "title": "Boîte à outils", "tagline": "Convertir Word, PDF, images, MP3/WAV et playlists", "url": "https://onome-web.github.io/boite-a-outils/", "color": "#00B8A9", "icon": "wrench", "chips": ["PDF", "Word", "Images", "MP3 / WAV"]}];const origFetch=window.fetch.bind(window);window.fetch=async(input,init)=>{try{const url=typeof input==="string"?input:(input&&input.url)||"";if(/\/actions(?:\?|$)/.test(url)){let action="";try{action=JSON.parse((init&&init.body)||"{}").action||"";}catch(e){}if(action==="listSites")return new Response(JSON.stringify({data:{sites}}),{status:200,headers:{"content-type":"application/json"}});}}catch(e){}return origFetch(input,init);};})();
+/* Export statique GitHub Pages : les 3 sites sont embarqués, aucune action serveur requise. Le fetch statique est injecté dans le client d actions (Cd) car le prélude du bundle remplace window.fetch par un tunnel vers l hôte Muse, qui ne répond pas hors de Muse. Le reste du fichier est la copie exacte du bundle présenté. */
+(()=>{const sites=[{"id": "wz-mw4", "title": "Meta Warzone & MW4", "tagline": "Les metas en direct et les plans d'armes", "url": "https://onome-web.github.io/wz-mw4/", "color": "#FF6B4A", "icon": "crosshair", "chips": ["Warzone", "MW4", "Plans d'armes"]}, {"id": "mon-univers", "title": "Mon Univers", "tagline": "Tes activités : instrument, dessin, cuisine, sport, code…", "url": "https://onome-web.github.io/mon-univers/", "color": "#9B5DE5", "icon": "orbit", "chips": ["Dessin", "Cuisine", "Code", "Magie", "Astro"]}, {"id": "boite-a-outils", "title": "Boîte à outils", "tagline": "Convertir Word, PDF, images, MP3/WAV et playlists", "url": "https://onome-web.github.io/boite-a-outils/", "color": "#00B8A9", "icon": "wrench", "chips": ["PDF", "Word", "Images", "MP3 / WAV"]}];const origFetch=window.fetch.bind(window);const staticFetch=async(input,init)=>{try{const url=typeof input==="string"?input:(input&&input.url)||"";if(/\/actions(?:\?|$)/.test(url)){let action="";try{action=JSON.parse((init&&init.body)||"{}").action||"";}catch(e){}if(action==="listSites")return new Response(JSON.stringify({data:{sites}}),{status:200,headers:{"content-type":"application/json"}});}}catch(e){}return origFetch(input,init);};window.__mesSitesStaticFetch=staticFetch;window.fetch=staticFetch;})();
 </script>
     <script data-hatch-cvm-bundle>(() => {
   var __defProp = Object.defineProperty;
@@ -13147,7 +13147,7 @@ var Ju = sa("Wrench", [["path", {
   d: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z",
   key: "cbrjhi"
 }]]);
-var Qh = Cd();
+var Qh = Cd({fetch:window.__mesSitesStaticFetch});
 var Vh = {
   crosshair: Ku,
   orbit: Zu,
